@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Mititei (Mici): Rețetă de tipărit</title>
+<!-- The source of mici-recipe-ro.pdf: the Romanian translation of recipe-en.html. Keep the two in step.
+     In Romanian, "cimbru" is summer savory and "cimbrișor" is thyme.
+     Rebuild the PDF with Edge (see CLAUDE.md, "Printable PDFs"). Amounts must match README.md. -->
+<style>
+  @page{size:Letter;margin:0.45in 0.6in}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:12pt;line-height:1.27;color:#000;background:#fff}
+  h1{font-size:24pt;margin:0 0 2pt;line-height:1.15}
+  .sub{font-style:italic;margin:0 0 10pt}
+  .facts{display:flex;gap:0;border:1.5pt solid #000;margin:0 0 12pt}
+  .facts div{flex:1;padding:5pt 8pt;border-right:1pt solid #000}
+  .facts div:last-child{border-right:none}
+  .facts b{display:block;font-size:10pt;text-transform:uppercase;letter-spacing:.04em}
+  h2{font-size:15pt;margin:10pt 0 4pt;padding-bottom:2pt;border-bottom:1.5pt solid #000;break-after:avoid}
+  h3{font-size:12.5pt;margin:8pt 0 3pt;break-after:avoid}
+  table{border-collapse:collapse;width:100%}
+  td{padding:2.5pt 4pt;border-bottom:.75pt solid #999;vertical-align:top}
+  td.amt{white-space:nowrap;font-weight:bold;width:7.5em}
+  .cols{display:flex;gap:18pt}
+  .cols>div{flex:1}
+  ul,ol{margin:3pt 0;padding-left:18pt}
+  li{margin:1.5pt 0}
+  ol.steps{padding-left:0;list-style:none;counter-reset:s}
+  ol.steps>li{counter-increment:s;position:relative;padding-left:24pt;margin:0 0 4pt;orphans:3;widows:3}
+  ol.steps>li::before{content:counter(s) ".";position:absolute;left:0;font-weight:bold;font-size:13.5pt}
+  ol.steps b.t{font-size:13pt}
+  .box{border:1.5pt solid #000;padding:5pt 9pt;margin:6pt 0;break-inside:avoid}
+  .foot{margin-top:14pt;padding-top:5pt;border-top:.75pt solid #000;font-size:9.5pt}
+</style>
+</head>
+<body>
+
+<h1>Mititei (Mici)</h1>
+<p class="sub">Mici din carne de vită, porc și miel, condimentați cu usturoi, cimbrișor și cimbru. Bicarbonatul și odihna lungă la rece le dau textura elastică și suculentă.</p>
+
+<div class="facts">
+  <div><b>Ies</b>35–40 de mici (cam 2,7 kg)</div>
+  <div><b>Frământat</b>30–45 de minute</div>
+  <div><b>Frigider</b>12–24 de ore</div>
+  <div><b>Grătar</b>8–12 minute</div>
+</div>
+
+<h2>Ingrediente</h2>
+<div class="cols">
+  <div>
+    <h3>Carne tocată (80% slabă, 20% grasă)</h3>
+    <table>
+      <tr><td>Carne tocată de vită</td><td class="amt">2 lb (~900 g)</td></tr>
+      <tr><td>Carne tocată de porc</td><td class="amt">2 lb (~900 g)</td></tr>
+      <tr><td>Carne tocată de miel</td><td class="amt">2 lb (~900 g)</td></tr>
+    </table>
+    <h3>Lichide (reci)</h3>
+    <table>
+      <tr><td>Supă de oase de vită</td><td class="amt">300 ml</td></tr>
+      <tr><td>Apă minerală carbogazoasă</td><td class="amt">300 ml</td></tr>
+    </table>
+    <h3>Opțional: usturoi proaspăt</h3>
+    <p style="margin:0">4 căței, zdrobiți, lăsați la infuzat în circa 100 ml din supă (strecurați înainte de adăugare).</p>
+  </div>
+  <div>
+    <h3>Condimente (cântărite în grame)</h3>
+    <table>
+      <tr><td>Sare fină (de masă)</td><td class="amt">28–29 g</td></tr>
+      <tr><td>Piper negru</td><td class="amt">9 g</td></tr>
+      <tr><td>Boia</td><td class="amt">9 g</td></tr>
+      <tr><td>Bicarbonat de sodiu</td><td class="amt">15–16 g</td></tr>
+      <tr><td>Usturoi praf</td><td class="amt">15 g</td></tr>
+      <tr><td>Cimbrișor</td><td class="amt">3 g</td></tr>
+      <tr><td>Cimbru (de grădină)</td><td class="amt">6 g</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>Ai nevoie de</h3>
+<p style="margin:0">Un bol mare, un <b>cântar de bucătărie</b> (gramele contează), mănuși de bucătărie (o mănușă de bumbac pe sub cele de nitril ajută la frig), o pungă mare cu fermoar sau folie alimentară, un grătar și un clește, și un termometru pentru carne, dacă ai.</p>
+
+<h2>Mod de preparare</h2>
+<ol class="steps">
+  <li><b class="t">Răcește totul.</b> Carnea, supa și apa minerală. Totul trebuie să fie rece.</li>
+  <li><b class="t">(Opțional) Supă cu usturoi.</b> Încălzește 100 ml din supă, adaugă usturoiul zdrobit și lasă-l la infuzat. Strecoară bucățile de usturoi și răcește supa din nou înainte s-o folosești.</li>
+  <li><b class="t">Amestecă condimentele uscate.</b> Într-un bol, pune sarea, piperul, boiaua, usturoiul praf, bicarbonatul, cimbrișorul și cimbrul. Amestecă până sunt cât mai uniforme.</li>
+  <li><b class="t">Frământă carnea singură (cam 5 minute).</b> Pune toată carnea într-un bol mare și frământ-o singură până devine o compoziție uniformă.</li>
+  <li><b class="t">Adaugă condimentele (5–10 minute).</b> Adaugă amestecul de condimente și frământă până nu mai vezi deloc zone cu condimente adunate.</li>
+  <li><b class="t">Adaugă lichidele încet (10–15 minute).</b> Adaugă apa minerală și supa câte aproximativ 100 ml o dată. Amestecă până se absoarbe lichidul și se întinde uniform, apoi mai adaugă. Continuă până se absoarbe tot lichidul și compoziția e <b>lipicioasă, ca o pastă</b>. Se va încălzi puțin de la frământat. E în regulă, dar dacă e prea caldă, ingredientele n-au fost destul de reci de la început și compoziția s-ar putea lipi de mănuși.</li>
+  <li><b class="t">Odihnă la frigider (12–24 de ore).</b> Pune compoziția într-o pungă mare cu fermoar sau acoperă bolul cu folie alimentară și dă-o la frigider. <b>Pasul acesta e foarte important:</b> bicarbonatul lucrează carnea, grăsimea se întărește și aromele se leagă. Ideal e să faci compoziția cu o seară înainte. Cele mai bune rezultate sunt la 16–24 de ore.</li>
+  <li><b class="t">Formează micii.</b> Fă cârnăciori groși de circa <b>4 cm și lungi de 10–13 cm</b>. Lungi și subțiri e mai bine decât scurți și groși: unul gros poate rămâne crud înăuntru când e gata pe dinafară și se poate usca până se face la mijloc.</li>
+  <li><b class="t">Pune-i pe grătar.</b> Încinge bine grătarul pentru o rumenire bună, dar ține flacăra la <b>mediu spre mic</b>, ca să se facă și înăuntru. Un mic are 4 laturi: lasă fiecare latură <b>2–3 minute</b>. Ordinea: pune-l pe grătar, întoarce-l pe partea cealaltă (o jumătate de tură), apoi un sfert de tură, apoi întoarce-l iar pe partea cealaltă. Cam 8–12 minute în total. Îi poți sprijini unul de altul ca să se rumenească laturile care mai trebuie.</li>
+  <li><b class="t">Verifică dacă sunt gata.</b>
+    <div class="box">
+      <b>Testul săriturii:</b> un mic făcut e foarte elastic. Lovește-l ușor cu cleștele și ar trebui să sară. Dacă stă pe loc, probabil e încă crud înăuntru.<br>
+      <b>Termometru:</b> 155–160 °F (68–71 °C) înăuntru. (USDA recomandă 160 °F / 71 °C pentru carnea tocată.)<br>
+      Sau rupe unul: puțin roz e în regulă, crud nu.
+    </div>
+  </li>
+  <li><b class="t">Servește</b> cu pâine proaspătă și muștar.</li>
+</ol>
+
+<h2>Congelare</h2>
+<ul>
+  <li>Pentru cele mai bune rezultate, formează-i și pune-i pe grătar imediat după cele 24 de ore la frigider.</li>
+  <li>Dacă vrei să-i congelezi, congelează-i <b>după ce i-ai format</b>, după odihna la frigider.</li>
+  <li><b>Dezghață-i cât poți de bine înainte de gătit.</b> Puși direct congelați, se fac mult mai repede pe dinafară decât înăuntru, așa că stau mai mult pe grătar și își pierd din suculență.</li>
+  <li>La nevoie, merge și congelați: începe la <b>foc mic</b> ca să se dezghețe puțin, <b>apoi dă focul mai tare</b> ca să se rumenească.</li>
+</ul>
+
+<h2>Sfaturi</h2>
+<ul>
+  <li><b>Folosește sare fină, de masă, nu sare grunjoasă,</b> și cântăreșt-o. Se întinde și se dizolvă mai bine. O lingură de sare fină cântărește cam de două ori cât o lingură de sare grunjoasă, așa că nu măsura cu lingura.</li>
+  <li>Cântărește toate condimentele. Greșelile mici la sare și bicarbonat se simt ușor la gust.</li>
+  <li>Mâinile încălzesc carnea când frămânți, așa că pornește cu totul cât mai rece.</li>
+</ul>
+
+<p class="foot">Rețeta v1.0 · Din „The Best Mititei (Mici) AI Ever Helped Me Make”: gavrisec.github.io/best-mici-ai-ever-helped-me-make · Distribuită sub licența CC BY 4.0 · Poftă bună!</p>
+
+</body>
+</html>

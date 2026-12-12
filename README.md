@@ -6,6 +6,8 @@ Romanian skinless grilled sausages made with beef, pork and lamb, seasoned with 
 
 **[▶ Try the interactive version](https://gavrisec.github.io/best-mici-ai-ever-helped-me-make/)**: batch scaler, checklists, marination tracker and grilling demo.
 
+**📄 Printable recipe (PDF):** [English](print/mici-recipe-en.pdf) · [Română](print/mici-recipe-ro.pdf). Plain and large print, to hand to someone who doesn't use computers.
+
 | | |
 |---|---|
 | **Yield** | ~6 lb of mix (~35–40 mici, depending on size) |
