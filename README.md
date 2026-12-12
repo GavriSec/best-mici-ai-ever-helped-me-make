@@ -199,3 +199,5 @@ I shop at Aldi because the prices are great, but you don't have to. Any equivale
 ---
 
 *Recipe changes are tracked in [CHANGELOG.md](CHANGELOG.md).*
+
+© 2026 Jonathan Gavris / GavriSec. The recipe, photos, video and interactive page are licensed under [CC BY 4.0](LICENSE): share and adapt them freely, with credit.
