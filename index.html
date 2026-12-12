@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Best Mititei (Mici) AI Ever Helped Me Make</title>
+<meta name="description" content="Interactive Romanian mititei (mici) recipe: batch scaler, checklists, marination tracker and how to turn them on the grill.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<style>
+  :root{
+    --blue:#002B7F; --yellow:#FCD116; --red:#CE1126;
+    --bg:#16130f; --card:#221d17; --card2:#2b241c; --line:#3a3127;
+    --text:#f3ece2; --muted:#b5a894; --ember:#ff7a2f; --ok:#5fbf6a;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a2414 0%,var(--bg) 60%);color:var(--text);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  .flag{height:6px;background:linear-gradient(90deg,var(--blue) 0 33.33%,var(--yellow) 33.33% 66.66%,var(--red) 66.66%)}
+  header{text-align:center;padding:48px 20px 24px;max-width:860px;margin:0 auto}
+  header .emoji{font-size:56px;filter:drop-shadow(0 0 18px rgba(255,122,47,.55));animation:flicker 2.4s infinite}
+  @keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.06) rotate(-2deg)}}
+  h1{font-size:clamp(28px,5.5vw,46px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.5px}
+  h1 span{background:linear-gradient(90deg,var(--yellow),var(--ember),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin:0 auto;max-width:620px}
+  .credit{display:inline-block;margin-top:14px;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+  .stat b{display:block;font-size:18px}
+  .stat small{color:var(--muted)}
+  nav{position:sticky;top:0;z-index:10;background:rgba(22,19,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .inner{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:0 auto;padding:10px 16px;scrollbar-width:none}
+  nav a{flex:none;color:var(--text);text-decoration:none;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+  nav a:hover{border-color:var(--ember)}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:18px 0;scroll-margin-top:70px}
+  h2{margin:0 0 6px;font-size:22px;display:flex;align-items:center;gap:10px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+  h3{font-size:16px;margin:18px 0 8px;color:var(--yellow)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+  td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:var(--yellow)}
+  td small{color:var(--muted)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:560px){.grid3{grid-template-columns:1fr}}
+  label.meat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;display:block}
+  label.meat span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .stepper button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:20px;cursor:pointer}
+  .stepper input{width:100%;min-width:0;text-align:center;font-size:20px;font-weight:700;background:transparent;border:none;color:var(--text)}
+  .stepper input:focus{outline:2px solid var(--ember);border-radius:8px}
+  [hidden]{display:none!important}
+  .optin{display:inline-flex;align-items:center;gap:10px;margin:12px 0 2px;font-size:15px;cursor:pointer;color:var(--text)}
+  .optin input{width:20px;height:20px;accent-color:var(--ember);margin:0}
+  .callout.warn{background:rgba(252,209,22,.10);border-color:var(--yellow)}
+  .total{margin:12px 0 4px;font-size:14px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;
+    background:linear-gradient(135deg,var(--ember),var(--red));color:#fff}
+  .btn.ghost{background:var(--card2);border:1px solid var(--line);color:var(--text)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;cursor:pointer;transition:background .15s}
+  ul.check li:hover{background:var(--card2)}
+  ul.check li .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;margin-top:1px;transition:.15s}
+  ul.check li.done .box{background:var(--ok);border-color:var(--ok)}
+  ul.check li.done .box::after{content:"✓";color:#fff;font-weight:900;font-size:15px}
+  ul.check li.done .txt{color:var(--muted);text-decoration:line-through}
+  .txt b{color:var(--text)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--yellow);margin-left:4px;text-decoration:none!important}
+  .progress{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow),var(--red));transition:width .4s}
+  .callout{background:linear-gradient(135deg,rgba(252,209,22,.08),rgba(206,17,38,.08));border:1px solid rgba(252,209,22,.3);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+  .milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .ms{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .ms b{display:block;font-size:15px}
+  .ms small{color:var(--muted);font-size:12px}
+  .ms.hit{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+  .ms.best{border-color:var(--yellow)}
+  input[type=datetime-local],select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;color-scheme:dark}
+  .marinate-status{font-size:22px;font-weight:800;margin:14px 0 8px}
+  /* grill */
+  .grill{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+  @media(max-width:560px){.grill{grid-template-columns:1fr;justify-items:center;text-align:center}}
+  .grate{width:180px;height:180px;border-radius:18px;background:
+     repeating-linear-gradient(90deg,#1a1612 0 14px,#3d342b 14px 20px);border:2px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+  .grate.hot::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(255,122,47,.55),transparent 65%);animation:glow 1.6s infinite alternate}
+  @keyframes glow{from{opacity:.55}to{opacity:1}}
+  .grillviz{display:flex;align-items:center;gap:16px}
+  @media(max-width:560px){.grillviz{flex-direction:column}}
+  /* The mic is a 4-sided bar that twists on its long axis (rotateX), like turning it with tongs.
+     Each face turns dark with grill marks once it has been seared on the grate. */
+  .micscene{perspective:520px;position:relative}
+  .mictilt{transform-style:preserve-3d;transform:rotateX(-28deg)}
+  .prism{width:120px;height:38px;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,1.4,.5,1)}
+  .mface{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;background:linear-gradient(180deg,#c47a68,#a35a4a)}
+  .mface.seared{background:repeating-linear-gradient(90deg,#7a3f1f 0 12px,#3a1a0b 12px 16px)}
+  /* End view: the same mic seen from one end, so the turn and the side on the grate are easy to read */
+  .endview{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .endview small{color:var(--muted);font-size:12px}
+  .endsq{width:56px;height:56px;border-radius:8px;background:#c47a68;position:relative;overflow:hidden;transition:transform .7s cubic-bezier(.4,1.4,.5,1)}
+  .endsq i{position:absolute;display:block}
+  .endgrate{width:72px;height:5px;border-radius:3px;background:#5a4c3e}
+  .micscene.bounce{animation:bounce .5s}
+  @keyframes bounce{0%,100%{translate:0 0}40%{translate:0 -18px}70%{translate:0 -6px}}
+  /* Photos sit under their step. They keep their shape (no cropping) and are limited in height so a tall phone photo doesn't fill the screen. */
+  .photo{margin:14px 0 0;display:inline-block;width:100%;vertical-align:top} /* inline-block stops a ticked step's line-through reaching the caption */
+  /* Each photo's link has its own width (worked out from the photo's shape, so it's at most 520 px tall, 420 px side by side).
+     With width:100% and height:auto, the width/height attributes hold the photo's space before it loads,
+     so the page doesn't grow while you scroll and links like #video land in the right place. */
+  .photo a{display:block;max-width:100%}
+  .photo img,.photo video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#000}
+  .photo figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
+  /* Two photos side by side. Not a grid: grid items can't be inline-block, and inline-block is what keeps the strike-through off the captions */
+  .photos2 .photo{width:calc(50% - 6px);margin-right:12px}
+  .photos2 .photo:last-child{margin-right:0}
+  @media(max-width:560px){.photos2 .photo{width:100%;margin-right:0}}
+  .grillviz{transition:opacity .3s}
+  .grillviz.fade{opacity:0}
+  @media(prefers-reduced-motion:reduce){.prism,.endsq,.grillviz{transition:none}}
+  .instr{font-size:17px;font-weight:700;min-height:26px;color:var(--yellow)}
+  .flex{display:flex;gap:14px;flex-wrap:wrap}
+  .flex > *{flex:1 1 240px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40px}
+  footer a,section a{color:var(--yellow)}
+  /* width:max-content stops the box shrinking to half the screen on phones (it starts at left:50%) */
+  /* Corner mic: a little easter egg. Tap it and it flies off on a random path, bounces off the edges, then glides home. */
+  /* The mic is a cut-out of a real one from photo 5 (images/flying-mic.png, 240x104, shown 100 px wide so it stays sharp on phone screens) */
+  .cornermic{position:fixed;right:14px;bottom:14px;z-index:40;width:100px;height:44px;padding:0;border:none;cursor:pointer;
+    background:url("images/flying-mic.png") center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));will-change:transform}
+  .cornermic:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+  .cornermic.home{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+  .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--card2);border:1px solid var(--ember);color:var(--text);padding:12px 18px;border-radius:12px;transition:transform .3s;z-index:50;font-weight:600}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+
+<header>
+  <div class="emoji">🔥</div>
+  <h1>The Best Mititei (Mici)<br><span>AI Ever Helped Me Make</span></h1>
+  <p>Romanian skinless grilled sausages made with beef, pork and lamb, seasoned with garlic, thyme and summer savory. Baking soda and a long cold rest give them their springy, juicy bite.</p>
+  <div class="credit">🤖 Gemini helped with the research, and the recipe came out of many test batches</div>
+  <div class="stats">
+    <div class="stat"><b>~6 lb</b><small>mix (default)</small></div>
+    <div class="stat"><b>30–45 min</b><small>mixing</small></div>
+    <div class="stat"><b>12–24 h</b><small>marinate</small></div>
+    <div class="stat"><b>8–12 min</b><small>grill</small></div>
+  </div>
+</header>
+
+<nav><div class="inner">
+  <a href="#scaler">⚖️ Scaler</a>
+  <a href="#steps">📝 Steps</a>
+  <a href="#marinate">⏰ Marinate</a>
+  <a href="#grill">🔥 Grilling</a>
+  <a href="#doneness">🌡️ Doneness</a>
+  <a href="#freezing">❄️ Freezing</a>
+  <a href="#shop">🛒 Shopping</a>
+</div></nav>
+
+<main>
+
+<!-- SCALER -->
+<section id="scaler">
+  <h2>⚖️ Batch scaler</h2>
+  <p class="sub">Enter how much of each meat you're using. Every other amount recalculates. Tap an ingredient to check it off.</p>
+
+  <div id="equalBox">
+    <label class="meat"><span>🐄 🐖 🐑 Ground beef, pork and lamb, 80/20 (lb of each)</span>
+      <div class="stepper"><button type="button" data-step="each:-0.5" aria-label="Less of each meat">−</button><input id="each" type="number" min="0" step="0.25" value="2" inputmode="decimal"><button type="button" data-step="each:0.5" aria-label="More of each meat">+</button></div></label>
+  </div>
+  <label class="optin"><input type="checkbox" id="customMeat"> Different amounts of each meat</label>
+  <div id="customBox" hidden>
+    <div class="callout warn">⚠️ <b>Unknown territory.</b> Every batch I've made used equal amounts of each meat. The seasoning here still scales with the total weight, but with more of one meat than another, the baking soda and liquids may need to change too. Feel free to experiment, but it's unknown territory, so no promises on how it turns out.</div>
+    <div class="grid3">
+      <label class="meat"><span>🐄 Ground beef 80/20 (lb)</span>
+        <div class="stepper"><button type="button" data-step="beef:-0.5" aria-label="Less beef">−</button><input id="beef" type="number" min="0" step="0.25" value="2" inputmode="decimal"><button type="button" data-step="beef:0.5" aria-label="More beef">+</button></div></label>
+      <label class="meat"><span>🐖 Ground pork 80/20 (lb)</span>
+        <div class="stepper"><button type="button" data-step="pork:-0.5" aria-label="Less pork">−</button><input id="pork" type="number" min="0" step="0.25" value="2" inputmode="decimal"><button type="button" data-step="pork:0.5" aria-label="More pork">+</button></div></label>
+      <label class="meat"><span>🐑 Ground lamb 80/20 (lb)</span>
+        <div class="stepper"><button type="button" data-step="lamb:-0.5" aria-label="Less lamb">−</button><input id="lamb" type="number" min="0" step="0.25" value="2" inputmode="decimal"><button type="button" data-step="lamb:0.5" aria-label="More lamb">+</button></div></label>
+    </div>
+  </div>
+  <div class="total" id="totalMeat"></div>
+  <div class="row" style="margin-top:6px"><button class="btn ghost" type="button" id="resetScale">↺ Reset to 2 lb each</button></div>
+
+  <h3>Seasoning</h3>
+  <ul class="check" id="seasonList"></ul>
+  <h3>Liquids</h3>
+  <ul class="check" id="liquidList"></ul>
+
+  <div class="callout">🧄 <b>Optional fresh garlic:</b> <span id="garlicOpt"></span></div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+  <h2>📝 Steps</h2>
+  <p class="sub">Tap each step when you finish it. Your progress is saved on this device.</p>
+  <div class="progress"><div id="stepBar"></div></div>
+  <ul class="check" id="stepList" style="margin-top:10px"></ul>
+  <div class="row" style="margin-top:10px"><button class="btn ghost" type="button" id="resetSteps">↺ Reset checklists</button></div>
+</section>
+
+<!-- MARINATE -->
+<section id="marinate">
+  <h2>⏰ Marination tracker</h2>
+  <p class="sub">Set when the mix went into the fridge. It needs at least 12 hours, and the best results have come at 16–24 hours.</p>
+  <div class="row">
+    <input type="datetime-local" id="marStart">
+    <button class="btn" type="button" id="marNow">It's in the fridge now</button>
+    <button class="btn ghost" type="button" id="marClear">Clear</button>
+  </div>
+  <div class="marinate-status" id="marStatus">Not started yet</div>
+  <div class="progress"><div id="marBar"></div></div>
+  <div class="milestones">
+    <div class="ms" id="ms12"><b>12 h</b><small>Minimum</small><br><small class="t"></small></div>
+    <div class="ms best" id="ms16"><b>16 h</b><small>Best window starts</small><br><small class="t"></small></div>
+    <div class="ms best" id="ms24"><b>24 h</b><small>Form &amp; grill</small><br><small class="t"></small></div>
+  </div>
+  <div class="callout">💡 The baking soda breaks down the proteins while the fat firms up and the flavors come together. Making the mix the night before you cook is ideal.</div>
+  <figure class="photo"><a style="width:min(100%,693px)" href="images/1-marinating.jpg" target="_blank" rel="noopener"><img src="images/1-marinating.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A bowl of the mixed mici meat, covered, in the fridge"></a><figcaption>The mici mix marinating after everything's mixed. It sits in the fridge for 12–24 hours.</figcaption></figure>
+</section>
+
+<!-- GRILL -->
+<section id="grill">
+  <h2>🔥 Grilling</h2>
+  <p class="sub">Get the grates hot so you get a sear, but keep the flames at medium to medium-low so the inside cooks through. A mic has 4 sides: give each one <b>about 2–3 minutes</b>, about 8–12 minutes in total.</p>
+  <div class="grill">
+    <div class="grillviz" id="grillviz" aria-hidden="true">
+      <div class="grate" id="grate"><div class="micscene" id="mic"><div class="mictilt"><div class="prism" id="micPrism"></div></div></div></div>
+      <div class="endview"><small>End view</small><div class="endsq" id="endSq"></div><div class="endgrate"></div></div>
+    </div>
+    <div>
+      <div class="instr" id="grillInstr">Side 1: place on the grill</div>
+      <p class="sub" style="margin:8px 0 0">Turn order: place on the grill → <b>rotate 180°</b> → <b>rotate 90°</b> → <b>rotate 180°</b>.</p>
+      <button class="btn ghost" type="button" id="nextTurn" style="margin-top:12px" hidden>Next turn</button>
+    </div>
+  </div>
+  <figure class="photo"><a style="width:min(100%,390px)" href="images/5-full-grill.jpg" target="_blank" rel="noopener"><img src="images/5-full-grill.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A grill full of mici, packed close together"></a><figcaption>A full grill. They're not perfect rectangles, so you can lean them against each other to cook the sides that still need it. That's why they're close together.</figcaption></figure>
+  <p style="margin:16px 0 0"><a href="#doneness">Then check doneness ↓</a></p>
+</section>
+
+<!-- DONENESS -->
+<section id="doneness">
+  <h2>🌡️ Doneness</h2>
+  <div class="flex">
+    <div>
+      <h3>The bounce test</h3>
+      <p style="margin:0 0 10px">A cooked mic is very bouncy. Tap it with your tongs and it should <i>jump</i>. If it just sits there, it's probably still raw inside. You can also break one open: a little pink is fine, raw is not.</p>
+      <button class="btn ghost" type="button" id="tapTest">🥢 Tap the mic</button>
+      <div class="callout"><b>Recommended internal temp: 155–160 °F.</b> USDA's home-cooking advice for ground meat is <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart" target="_blank" rel="noopener">160 °F</a>. The table shows why a little lower can still be safe if it holds there.</div>
+    </div>
+    <div>
+      <h3>Time at temperature</h3>
+      <p class="sub" style="margin:0 0 6px">How long the inside of the meat has to stay at a temperature to kill <i>Salmonella</i> (USDA's 7-log standard, 99.99999%):</p>
+      <table>
+        <thead><tr><th>Internal temp</th><th>Hold time</th></tr></thead>
+        <tbody>
+          <tr><td>130 °F <small>(54.4 °C)</small></td><td class="num">121 min</td></tr>
+          <tr><td>140 °F <small>(60.0 °C)</small></td><td class="num">12 min</td></tr>
+          <tr><td>145 °F <small>(62.8 °C)</small></td><td class="num">4 min</td></tr>
+          <tr><td>150 °F <small>(65.6 °C)</small></td><td class="num">72 sec</td></tr>
+          <tr><td>155 °F <small>(68.3 °C)</small></td><td class="num">23 sec</td></tr>
+          <tr><td>158 °F+ <small>(70.0 °C)</small></td><td class="num">Instant</td></tr>
+        </tbody>
+      </table>
+      <p class="sub" style="margin:8px 0 0">Source: <a href="https://www.fsis.usda.gov/guidelines/2021-0014" target="_blank" rel="noopener">USDA FSIS Cooking Guideline for Meat and Poultry Products (Revised Appendix A), Dec 2021, Table 2</a></p>
+    </div>
+  </div>
+  <h3>Serve</h3>
+  <p style="margin:0">Serve with fresh bread and mustard. 🍞 (Ketchup + mustard is also acceptable. Sue me.)</p>
+  <figure class="photo" id="video"><video style="width:min(100%,293px)" controls playsinline preload="none" width="720" height="1280" poster="images/7-juicy-poster.jpg" aria-label="A cooked mic cut open with a fork, juice running onto the plate"><source src="images/7-juicy-off-the-grill.mp4" type="video/mp4"></video>
+    <figcaption>What they should look and sound like when they're done! 🔊</figcaption></figure>
+</section>
+
+<!-- FREEZING -->
+<section id="freezing">
+  <h2>❄️ Freezing</h2>
+  <ul style="margin:0;padding-left:20px">
+    <li>Freeze <b>after forming</b>, once the 24-hour fridge marination is done.</li>
+    <li><b>Thaw them out as much as you can before cooking.</b> Cooked straight from frozen, they lose some juiciness. The outside cooks much faster than the frozen inside, so they end up cooking longer and getting overdone.</li>
+    <li><b>If you're in a pinch,</b> frozen still works, but heat management matters a lot more. Start on <b>lower heat</b> to "defrost" them a little, <b>then turn up the heat</b> to sear. This also gives a more even sear. It takes more finesse, but the results can still be good.</li>
+  </ul>
+  <figure class="photo"><a style="width:min(100%,535px)" href="images/3-wrapped-trays.jpg" target="_blank" rel="noopener"><img src="images/3-wrapped-trays.jpg" width="1600" height="1556" loading="lazy" decoding="async" alt="Trays of formed mici wrapped in plastic"></a><figcaption>Wrapped trays, ready for the freezer or for sharing with friends.</figcaption></figure>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <h2>🛒 Shopping list</h2>
+  <p class="sub">I shop at Aldi because the prices are great, but you don't have to. Any equivalent ingredients will work.</p>
+  <table>
+    <tbody>
+      <tr><td>🐄 Beef</td><td><a href="https://www.aldi.us/store/aldi/products/17771077" target="_blank" rel="noopener">80% Lean / 20% Fat Ground Beef</a><br><small>Leftover beef after weighing out 2 lb? Make yourself a burger.</small></td></tr>
+      <tr><td>🐖 Pork</td><td><a href="https://www.aldi.us/store/aldi/products/21409438" target="_blank" rel="noopener">Never Any! 80/20 Ground Pork</a></td></tr>
+      <tr><td>🐑 Lamb</td><td><a href="https://www.aldi.us/store/aldi/products/21177848" target="_blank" rel="noopener">Never Any! Ground Lamb</a><br><small>Not labeled 80/20, but it is.</small></td></tr>
+      <tr><td>🦴 Bone broth</td><td><a href="https://www.aldi.us/store/aldi/products/18649759" target="_blank" rel="noopener">Simply Nature Organic Beef Bone Broth</a><br><small>The carton at my store looks a little different (5 fewer calories, 30 mg less sodium). Same brand, and the difference is negligible.</small></td></tr>
+      <tr><td>💧 Mineral water</td><td><a href="https://www.aldi.us/store/aldi/products/20951908" target="_blank" rel="noopener">Puraqua Sparkling, 6-pack</a> or <a href="https://www.aldi.us/store/aldi/products/61085108" target="_blank" rel="noopener">single</a><br><small>I buy the 6-pack because I like drinking them too.</small></td></tr>
+      <tr><td>🌿 Summer savory</td><td><a href="https://www.amazon.com/dp/B09QQHM3XZ" target="_blank" rel="noopener">Amazon</a></td></tr>
+      <tr><td>🧂 The rest</td><td>Salt, pepper, paprika, garlic powder and thyme from any supermarket, if they aren't already in your spice cabinet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <div class="flag" style="max-width:120px;margin:0 auto 14px;border-radius:4px"></div>
+  Poftă bună! 🇷🇴 · <a href="https://github.com/GavriSec/best-mici-ai-ever-helped-me-make" target="_blank" rel="noopener">GavriSec/best-mici-ai-ever-helped-me-make</a>
+</footer>
+
+<button type="button" class="cornermic" id="cornerMic" aria-label="Bounce the mic" title="Boing?"></button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // ---------- storage (safe) ----------
+  const KEY = 'mici-v1';
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  // each = lb of each meat (the default, equal amounts); custom = "Different amounts of each meat" ticked,
+  // then beef/pork/lamb are used instead. Equal amounts are the only blend that has been tested.
+  const state = Object.assign({ each:2, custom:false, beef:2, pork:2, lamb:2, checks:{}, marStart:null }, load());
+  function meats(){ return state.custom ? { beef:state.beef, pork:state.pork, lamb:state.lamb } : { beef:state.each, pork:state.each, lamb:state.each }; }
+
+  const LB = 0.45359237;
+  const BASE_KG = 6 * LB; // 2.7216 kg, the original batch
+
+  // Per-kg rates derived from the 6 lb original
+  const season = [
+    { id:'salt',    name:'Salt',          perKg: 28.5/BASE_KG, range:[28,29], note:'fine salt, like table salt: spreads and dissolves better' },
+    { id:'pepper',  name:'Black pepper',  perKg: 9/BASE_KG },
+    { id:'paprika', name:'Paprika',       perKg: 9/BASE_KG },
+    { id:'soda',    name:'Baking soda',   perKg: 15.5/BASE_KG, range:[15,16] },
+    { id:'garlic',  name:'Garlic powder', perKg: 15/BASE_KG },
+    { id:'thyme',   name:'Thyme',         perKg: 3/BASE_KG },
+    { id:'savory',  name:'Summer savory', perKg: 6/BASE_KG, note:'thyme-like' }
+  ];
+  const liquids = [
+    { id:'broth', name:'Beef bone broth', perKg: 300/BASE_KG, unit:'ml', note:'cold · ~210 mg sodium' },
+    { id:'water', name:'Sparkling mineral water', perKg: 300/BASE_KG, unit:'ml', note:'cold' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const fmt = (n, d=1) => { const r = Math.round(n*Math.pow(10,d))/Math.pow(10,d); return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(d)); };
+
+  function toast(msg, ms=2600){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms); }
+
+  function checkItem(id, html){
+    const done = !!state.checks[id];
+    return `<li data-check="${id}" class="${done?'done':''}"><div class="box"></div><div class="txt">${html}</div></li>`;
+  }
+
+  function renderScaler(){
+    ['each','beef','pork','lamb'].forEach(k => { if (document.activeElement !== $(k)) $(k).value = state[k]; });
+    $('customMeat').checked = state.custom;
+    $('customBox').hidden = !state.custom;
+    $('equalBox').hidden = state.custom;
+    const m = meats();
+    const lb = m.beef + m.pork + m.lamb;
+    const kg = lb * LB;
+    // Mici count: 35–40 per 6 lb batch, from real batches
+    $('totalMeat').innerHTML = `Total meat: <b style="color:var(--text)">${fmt(lb,2)} lb</b> (${fmt(kg,2)} kg) · makes about <b style="color:var(--text)">${Math.round(lb*35/6)}–${Math.round(lb*40/6)}</b> mici`;
+    const isBase = m.beef===2 && m.pork===2 && m.lamb===2;
+
+    $('seasonList').innerHTML = season.map(s => {
+      const amt = (isBase && s.range) ? `${s.range[0]}–${s.range[1]} g` : `${fmt(s.perKg*kg)} g`;
+      return checkItem('s_'+s.id, `<b>${s.name}</b> <span class="tag">${amt}</span>${s.note?`<br><small style="color:var(--muted)">${s.note}</small>`:''}`);
+    }).join('');
+
+    $('liquidList').innerHTML = liquids.map(l =>
+      checkItem('l_'+l.id, `<b>${l.name}</b> <span class="tag">${Math.round(l.perKg*kg)} ${l.unit}</span><br><small style="color:var(--muted)">${l.note}</small>`)
+    ).join('');
+
+    const cloves = Math.max(1, Math.round(4*kg/BASE_KG));
+    const steepMl = Math.round(100*kg/BASE_KG);
+    $('garlicOpt').textContent = `For more punch, steep ${cloves} crushed garlic clove${cloves>1?'s':''} in ${steepMl} ml of the (hot) broth, strain out the bits, and chill it again before adding.`;
+  }
+
+  const steps = [
+    ['<b>Chill everything.</b> Meat, broth, mineral water. Everything needs to be cold.'],
+    ['<b>(Optional) Garlic broth.</b> Heat part of the broth, steep the crushed garlic, then <b>strain out the bits</b>. Chill it again before using.'],
+    ['<b>Mix the dry seasonings</b> (salt, pepper, paprika, garlic powder, baking soda, thyme, summer savory) until uniform.'],
+    ['<b>Knead the meat alone</b> for about 5 min until it\'s one even blend. 🧤 A cotton liner under nitrile gloves helps with the cold.', '5 min'],
+    ['<b>Add the seasoning</b> and knead until there are <b>no visible concentrated spots of seasoning</b>.', '5–10 min'],
+    ['<b>Add the broth and mineral water slowly</b>, about 100 ml at a time. Mix until the liquid absorbs and is evenly distributed, then add more.', '10–15 min'],
+    ['<b>Keep mixing until</b> all the liquid is absorbed, the herbs are evenly distributed, and the mix is <b>sticky and paste-like</b>. It\'ll be a little warmer from the kneading, and that\'s fine. If it\'s too warm, your ingredients weren\'t chilled enough to begin with, and it may stick to your gloves.'],
+    ['<b>Marinate</b> in a ziploc or covered bowl in the fridge. Very important! Use the tracker below.', '12–24 h'],
+    ['<b>Form</b> into sausages about 1.5" in diameter and 4–5" long.', '', `<div class="photos2"><figure class="photo"><a style="width:min(100%,614px)" href="images/2-formed.jpg" target="_blank" rel="noopener"><img src="images/2-formed.jpg" width="1600" height="1094" loading="lazy" decoding="async" alt="Formed mici lined up on parchment paper"></a><figcaption>Formed after marinating, ready to grill.</figcaption></figure><figure class="photo"><a style="width:min(100%,315px)" href="images/4-shape-test.jpg" target="_blank" rel="noopener"><img src="images/4-shape-test.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Three mici on the grill, from short and thick on the left to long and thin on the right"></a><figcaption><b>Shape test:</b> shorter and stubbier on the left, longer and thinner on the right. Long and thin is the way to go. If the mic is too thick, the inside can still be raw when the outside is cooked, and by the time the middle catches up, you potentially run the risk of overcooking and drying it out. This recipe is very juicy, so there\'s some play, but thinner is safer.</figcaption></figure></div>`],
+    ['<b>Grill</b> 2–3 min per side on hot grates over medium to medium-low flames. See Grilling below.', '8–12 min'],
+    ['<b>Check doneness</b> with the bounce test, or 155–160 °F inside.'],
+    ['<b>Serve</b> with fresh bread and mustard. 🍞']
+  ];
+  function renderSteps(){
+    $('stepList').innerHTML = steps.map((s,i) => checkItem('st_'+i, `${s[0]}${s[1]?` <span class="tag">${s[1]}</span>`:''}${s[2]||''}`)).join('');
+    const done = steps.filter((_,i)=>state.checks['st_'+i]).length;
+    $('stepBar').style.width = (done/steps.length*100)+'%';
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('.photo')) return; // tapping a photo opens it full size, without ticking the step
+    const li = e.target.closest('[data-check]');
+    if (li){ const id=li.dataset.check; state.checks[id]=!state.checks[id]; save(); renderScaler(); renderSteps();
+      if (id.startsWith('st_') && steps.every((_,i)=>state.checks['st_'+i])) toast('🎉 Poftă bună! All steps done.');
+      return; }
+    const st = e.target.closest('[data-step]');
+    if (st){ const [k,d]=st.dataset.step.split(':'); state[k]=Math.max(0, Math.round((state[k]+parseFloat(d))*4)/4); save(); renderScaler(); }
+  });
+  ['each','beef','pork','lamb'].forEach(k => $(k).addEventListener('input', e => {
+    const v = parseFloat(e.target.value); state[k] = isNaN(v)||v<0 ? 0 : v; save(); renderScaler();
+  }));
+  $('customMeat').addEventListener('change', e => {
+    state.custom = e.target.checked;
+    if (state.custom){ state.beef = state.pork = state.lamb = state.each; toast("⚠️ Unknown territory: read the note", 4500); }
+    save(); renderScaler();
+  });
+  $('resetScale').onclick = () => { state.each=state.beef=state.pork=state.lamb=2; state.custom=false; save(); renderScaler(); };
+  $('resetSteps').onclick = () => { state.checks={}; save(); renderScaler(); renderSteps(); toast('Checklists cleared'); };
+
+  // ---------- marination ----------
+  function pad(n){return String(n).padStart(2,'0')}
+  function toLocalInput(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+  function whenStr(d){ return d.toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'}); }
+  function renderMar(){
+    const s = state.marStart ? new Date(state.marStart) : null;
+    if (!s || isNaN(s)){ $('marStatus').textContent='Not started yet'; $('marBar').style.width='0'; $('marStart').value='';
+      ['12','16','24'].forEach(h=>{ const m=$('ms'+h); m.classList.remove('hit'); m.querySelector('.t').textContent=''; }); return; }
+    if (document.activeElement !== $('marStart')) $('marStart').value = toLocalInput(s);
+    const hrs = (Date.now()-s.getTime())/36e5;
+    $('marBar').style.width = Math.min(100, Math.max(0, hrs/24*100))+'%';
+    const h = Math.floor(Math.max(0,hrs)), m = Math.floor((Math.max(0,hrs)-h)*60);
+    let msg;
+    if (hrs < 0) msg = '⏳ Starts in the future';
+    else if (hrs < 12) msg = `🧊 ${h}h ${m}m in · minimum not reached yet`;
+    else if (hrs < 16) msg = `✅ ${h}h ${m}m · safe to grill, better soon`;
+    else if (hrs <= 24) msg = `🔥 ${h}h ${m}m · best window, fire up the grill!`;
+    else msg = `⚠️ ${h}h ${m}m · past 24 h, form and grill now`;
+    $('marStatus').textContent = msg;
+    [12,16,24].forEach(x => { const el=$('ms'+x); el.classList.toggle('hit', hrs>=x);
+      el.querySelector('.t').textContent = whenStr(new Date(s.getTime()+x*36e5)); });
+  }
+  $('marNow').onclick = () => { state.marStart = new Date().toISOString(); save(); renderMar(); toast('⏰ Marination started'); };
+  $('marClear').onclick = () => { state.marStart = null; save(); renderMar(); };
+  $('marStart').addEventListener('change', e => { const d=new Date(e.target.value); state.marStart = isNaN(d)?null:d.toISOString(); save(); renderMar(); });
+  setInterval(renderMar, 30000);
+
+  // ---------- grilling: a looping demo of the turn order ----------
+  // The mic is shown in 5 stages: one per side on the grate, then "all seared". It plays on its own while it is
+  // on screen; with reduced motion turned on in the phone's settings, a "Next turn" button steps through instead.
+  const turns = ['Side 1: place on the grill', 'Rotate 180° → side 2', 'Rotate 90° → side 3', 'Rotate 180° → side 4'];
+  const rot = [0, 180, 270, 450];
+  const STEP_MS = 1800, HOLD_MS = 3000; // time on each turn, and the pause on "all seared" before it starts over
+  const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let side = 0, loop = null, onScreen = false;
+
+  // Mic faces and end-view edges. Face/edge i sits at angle i*90 + rotation: 0 = facing up, 180 = on the grate.
+  const faces = [0,1,2,3].map(i => { const f=document.createElement('div'); f.className='mface'; f.style.transform=`rotateX(${i*90}deg) translateZ(19px)`; $('micPrism').appendChild(f); return f; });
+  const edges = ['top:0;left:0;width:100%;height:8px','top:0;right:0;width:8px;height:100%','bottom:0;left:0;width:100%;height:8px','top:0;left:0;width:8px;height:100%']
+    .map(css => { const e=document.createElement('i'); e.style.cssText=css; $('endSq').appendChild(e); return e; });
+  const onGrate = r => [0,1,2,3].find(i => ((i*90 + r) % 360 + 360) % 360 === 180);
+  function searedFaces(){ const s=new Set(); for (let k=0; k<Math.min(side,4); k++) s.add(onGrate(rot[k])); return s; }
+
+  function renderGrill(){
+    const r = rot[Math.min(side,3)], seared = searedFaces(), down = side < 4 ? onGrate(r) : -1;
+    $('grillInstr').textContent = side < 4 ? `${turns[side]} · 2–3 min` : '✅ All 4 sides seared';
+    $('micPrism').style.transform = `rotateX(${r}deg)`;
+    faces.forEach((f,i) => f.classList.toggle('seared', seared.has(i)));
+    $('endSq').style.transform = `rotate(${r}deg)`;
+    edges.forEach((e,i) => { e.style.background = seared.has(i) ? '#3a1a0b' : (i===down ? 'var(--ember)' : 'transparent'); });
+  }
+  // Back to side 1 without the mic spinning backwards: hide it, jump with no animation, show it again
+  function restart(){
+    $('grillviz').classList.add('fade');
+    setTimeout(() => {
+      const movers = [$('micPrism'), $('endSq')];
+      movers.forEach(m => m.style.transition = 'none');
+      side = 0; renderGrill(); void $('micPrism').offsetWidth;
+      movers.forEach(m => m.style.transition = '');
+      $('grillviz').classList.remove('fade');
+      if (!reduceMotion) schedule(); // only now, so side 1 gets its full turn
+    }, reduceMotion ? 0 : 300);
+  }
+  function step(){
+    if (side >= 4){ restart(); return; }
+    side++; renderGrill();
+    if (!reduceMotion) schedule();
+  }
+  function schedule(){
+    clearTimeout(loop); loop = null;
+    if (onScreen && document.visibilityState === 'visible') loop = setTimeout(step, side >= 4 ? HOLD_MS : STEP_MS);
+  }
+  if (reduceMotion){
+    $('nextTurn').hidden = false;
+    $('nextTurn').onclick = step;
+  } else {
+    $('grate').classList.add('hot');
+    // Only plays while the drawing is on screen and the tab is in front, to save phone battery
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(es => { onScreen = es[0].isIntersecting; schedule(); }).observe($('grillviz'));
+    } else { onScreen = true; }
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+  }
+
+  $('tapTest').onclick = () => { const m=$('mic'); m.classList.remove('bounce'); void m.offsetWidth; m.classList.add('bounce');
+    document.getElementById('grill').scrollIntoView({behavior:'smooth', block:'center'}); toast('Boing! 🥢 Cooked mici jump.'); };
+
+  // ---------- corner mic easter egg ----------
+  // Physics in pixels per second, so it moves at the same speed on a 60 Hz or 120 Hz screen.
+  // Each tap picks a new random direction, speed and spin.
+  (function(){
+    const mic = $('cornerMic');
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const FLY_MS = 5000, GRAVITY = 1500, FLOOR_BOUNCE = 0.82, WALL_BOUNCE = 0.92;
+    let flying = false;
+    mic.onclick = () => {
+      toast(['Boing! 🥢','Weeee! 🥢','A cooked mic bounces! 🥢'][Math.floor(Math.random()*3)]);
+      if (still || flying) return;
+      flying = true;
+      mic.classList.remove('home');
+      const home = mic.getBoundingClientRect(), w = home.width, h = home.height;
+      let x = home.left, y = home.top;
+      // Random launch: up and to the left. Up-speed and sideways speed are picked separately, so every throw gets real
+      // height; the up-speed grows with the screen, so it flies about as high on a tall desktop window as on a phone.
+      const tall = Math.sqrt(innerHeight / 800);
+      let vy = -(1000 + Math.random()*800) * tall;   // 1000–1800 px/s up (on a phone-height screen)
+      let vx = -(250 + Math.random()*900);           // 250–1150 px/s left
+      const spinDir = Math.random() < .5 ? -1 : 1;
+      let rot = 0, last = performance.now();
+      const start = last;
+      function frame(now){
+        const dt = Math.min(0.05, (now - last)/1000); last = now; // cap dt so a stalled frame can't fling it through a wall
+        const W = innerWidth - w, H = innerHeight - h;
+        vy += GRAVITY*dt; x += vx*dt; y += vy*dt;
+        if (x < 0){ x = 0; vx = -vx*WALL_BOUNCE; } else if (x > W){ x = W; vx = -vx*WALL_BOUNCE; }
+        if (y < 0){ y = 0; vy = -vy*WALL_BOUNCE; } else if (y > H){ y = H; vy = -vy*FLOOR_BOUNCE; vx *= 0.97; }
+        rot = (rot + spinDir * vx * dt * 0.9) % 360; // kept under one turn, so the glide home doesn't unwind many spins
+        mic.style.transform = `translate(${x-home.left}px,${y-home.top}px) rotate(${rot}deg)`;
+        if (now - start < FLY_MS) requestAnimationFrame(frame);
+        else { mic.classList.add('home'); mic.style.transform = ''; setTimeout(() => { flying = false; }, 650); }
+      }
+      requestAnimationFrame(frame);
+    };
+  })();
+
+  renderScaler(); renderSteps(); renderMar(); renderGrill();
+})();
+</script>
+</body>
+</html>
