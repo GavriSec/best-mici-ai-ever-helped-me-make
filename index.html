@@ -6,89 +6,166 @@
 <title>The Best Mititei (Mici) AI Ever Helped Me Make</title>
 <meta name="description" content="Interactive Romanian mititei (mici) recipe: batch scaler, checklists, marination tracker and how to turn them on the grill.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<script>
+  // Apply a saved light/dark choice before the page draws (no flash). Without one, CSS follows the device setting.
+  try { var t = (JSON.parse(localStorage.getItem('mici-v1')) || {}).theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch(e) {}
+</script>
 <style>
+  /* Two looks on one layout (his choice, 2026-12-12):
+     light = "Cookbook" (warm paper, ink, a classic serif, Romanian red as the one accent)
+     dark  = "Charcoal" (neutral near-black, bold sans, code-style numbers, ember orange as the accent).
+     The page follows the device's light/dark setting until the button in the section bar is tapped;
+     that choice is saved as state.theme and set on <html data-theme> by the small script in <head>. */
   :root{
-    --blue:#002B7F; --yellow:#FCD116; --red:#CE1126;
-    --bg:#16130f; --card:#221d17; --card2:#2b241c; --line:#3a3127;
-    --text:#f3ece2; --muted:#b5a894; --ember:#ff7a2f; --ok:#5fbf6a;
-    --radius:16px;
+    --blue:#002B7F; --yellow:#FCD116; --red:#CE1126; --ember:#ff7a2f;
+    --bg:#f7f3ec; --surface:#fffdf8; --surface2:#efe8dc; --line:#ddd4c6; --rule:#1d1a16;
+    --text:#1d1a16; --muted:#6b6155; --accent:#CE1126; --amount:#1d1a16; --ok:#2f7d3a; --warn:#b8860b;
+    --btn-bg:#1d1a16; --btn-ink:#f7f3ec; --toast-bg:#1d1a16; --toast-ink:#f7f3ec;
+    --font-body:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --font-head:var(--font-body);
+    --font-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-num:var(--font-body);
+    --base:17px; --h-weight:700; --h-track:-.01em; --sub-style:italic; --sub-weight:400;
+    --num-style:decimal; --radius:6px;
+    --glow:none;
+    color-scheme:light;
+  }
+  /* Charcoal: when the device is dark and nothing was picked, or when dark was picked */
+  @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){
+    --bg:#0f1012; --surface:#17181b; --surface2:#1f2024; --line:#2a2b2f; --rule:#3a3b40;
+    --text:#f2f2f0; --muted:#9d9d98; --accent:#ff6a1a; --amount:#ffb27a; --ok:#5fbf6a; --warn:#FCD116;
+    --btn-bg:#ff6a1a; --btn-ink:#111; --toast-bg:#1f2024; --toast-ink:#f2f2f0;
+    --font-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+    --font-head:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;
+    --font-num:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+    --base:16px; --h-weight:800; --h-track:-.025em; --sub-style:normal; --sub-weight:300;
+    --num-style:decimal-leading-zero; --radius:10px;
+    --glow:radial-gradient(110% 70% at 100% 0%,rgba(255,106,26,.20),transparent 60%);
+    color-scheme:dark;
+  }}
+  :root[data-theme=dark]{
+    --bg:#0f1012; --surface:#17181b; --surface2:#1f2024; --line:#2a2b2f; --rule:#3a3b40;
+    --text:#f2f2f0; --muted:#9d9d98; --accent:#ff6a1a; --amount:#ffb27a; --ok:#5fbf6a; --warn:#FCD116;
+    --btn-bg:#ff6a1a; --btn-ink:#111; --toast-bg:#1f2024; --toast-ink:#f2f2f0;
+    --font-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+    --font-head:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;
+    --font-num:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+    --base:16px; --h-weight:800; --h-track:-.025em; --sub-style:normal; --sub-weight:300;
+    --num-style:decimal-leading-zero; --radius:10px;
+    --glow:radial-gradient(110% 70% at 100% 0%,rgba(255,106,26,.20),transparent 60%);
+    color-scheme:dark;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#3a2414 0%,var(--bg) 60%);color:var(--text);
-    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-  .flag{height:6px;background:linear-gradient(90deg,var(--blue) 0 33.33%,var(--yellow) 33.33% 66.66%,var(--red) 66.66%)}
-  header{text-align:center;padding:48px 20px 24px;max-width:860px;margin:0 auto}
-  header .emoji{font-size:56px;filter:drop-shadow(0 0 18px rgba(255,122,47,.55));animation:flicker 2.4s infinite}
-  @keyframes flicker{0%,100%{transform:scale(1)}50%{transform:scale(1.06) rotate(-2deg)}}
-  h1{font-size:clamp(28px,5.5vw,46px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.5px}
-  h1 span{background:linear-gradient(90deg,var(--yellow),var(--ember),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
-  header p{color:var(--muted);margin:0 auto;max-width:620px}
-  .credit{display:inline-block;margin-top:14px;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  body{margin:0;background:var(--bg);color:var(--text);font:var(--base)/1.55 var(--font-body);min-height:100vh}
+  a{color:var(--accent);text-underline-offset:2px}
+  .flag{height:5px;background:linear-gradient(90deg,var(--blue) 0 33.33%,var(--yellow) 33.33% 66.66%,var(--red) 66.66%)}
+
+  /* ---------- header ---------- */
+  .hero{background:var(--glow)}
+  header{max-width:760px;margin:0 auto;padding:44px 22px 26px}
+  .kicker{font:600 11.5px/1 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  h1{font:var(--h-weight) clamp(36px,7.5vw,56px)/1.02 var(--font-head);letter-spacing:var(--h-track);margin:0}
+  h1 span{display:block;font-weight:var(--sub-weight);font-style:var(--sub-style);font-size:.5em;color:var(--muted);letter-spacing:0;margin-top:10px}
+  .lede{font-size:1.04em;color:var(--text);opacity:.88;margin:18px 0 0;max-width:620px}
+  .credit{margin:14px 0 0;font-size:14px;color:var(--muted);font-style:var(--sub-style)}
   /* Plain printable recipes for people who don't use computers (print/, made from print/recipe-*.html) */
-  .printlinks{margin-top:10px;font-size:15px;color:var(--muted)}
-  .printlinks a{color:var(--yellow);font-weight:600}
-  .stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
-  .stat b{display:block;font-size:18px}
-  .stat small{color:var(--muted)}
-  nav{position:sticky;top:0;z-index:10;background:rgba(22,19,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .inner{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:0 auto;padding:10px 16px;scrollbar-width:none}
-  nav a{flex:none;color:var(--text);text-decoration:none;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-  nav a:hover{border-color:var(--ember)}
-  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
-  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:18px 0;scroll-margin-top:70px}
-  h2{margin:0 0 6px;font-size:22px;display:flex;align-items:center;gap:10px}
-  .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
-  h3{font-size:16px;margin:18px 0 8px;color:var(--yellow)}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
-  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
-  td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:var(--yellow)}
+  .printlinks{margin:6px 0 0;font-size:15px;color:var(--muted)}
+  .printlinks a{font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .stat{padding:11px 10px 10px 0}
+  .stat + .stat{padding-left:12px;border-left:1px solid var(--line)}
+  .stat b{display:block;font:700 19px/1.2 var(--font-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stat small{font:500 11px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  @media(max-width:600px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){padding-left:0;border-left:none}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+
+  /* ---------- section bar (sticky) with the light/dark button ---------- */
+  nav{position:sticky;top:0;z-index:10;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .inner{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:8px 14px 8px 22px}
+  nav .links{display:flex;gap:18px;overflow-x:auto;flex:1;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding:6px 24px 6px 0}
+  nav .links::-webkit-scrollbar{display:none}
+  nav a{flex:none;color:var(--text);text-decoration:none;font:600 14px var(--font-ui);padding:2px 0;border-bottom:2px solid transparent}
+  nav a:hover,nav a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+  .themebtn{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--text);
+    display:grid;place-items:center;cursor:pointer;padding:0}
+  .themebtn:hover{border-color:var(--accent);color:var(--accent)}
+  .themebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .themebtn svg{width:18px;height:18px}
+
+  /* ---------- sections ---------- */
+  main{max-width:760px;margin:0 auto;padding:8px 22px 60px}
+  section{padding:30px 0 28px;border-top:1px solid var(--line);scroll-margin-top:60px}
+  main > section:first-child{border-top:none}
+  h2{font:var(--h-weight) 28px/1.15 var(--font-head);letter-spacing:var(--h-track);margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:.92em}
+  h3{font:700 12px/1 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:24px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:.95em}
+  th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font:600 11.5px var(--font-ui);text-transform:uppercase;letter-spacing:.08em}
+  td.num{font:700 .95em var(--font-num);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--amount)}
   td small{color:var(--muted)}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   @media(max-width:560px){.grid3{grid-template-columns:1fr}}
-  label.meat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;display:block}
-  label.meat span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  label.meat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:block}
+  label.meat span{display:block;font:600 13px var(--font-ui);color:var(--muted);margin-bottom:6px}
   .stepper{display:flex;align-items:center;gap:6px}
-  .stepper button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:20px;cursor:pointer}
-  .stepper input{width:100%;min-width:0;text-align:center;font-size:20px;font-weight:700;background:transparent;border:none;color:var(--text)}
-  .stepper input:focus{outline:2px solid var(--ember);border-radius:8px}
+  .stepper button{width:38px;height:38px;border-radius:var(--radius);border:1px solid var(--rule);background:transparent;color:var(--text);font-size:20px;cursor:pointer}
+  .stepper button:hover{border-color:var(--accent);color:var(--accent)}
+  .stepper input{width:100%;min-width:0;text-align:center;font:700 22px var(--font-num);background:transparent;border:none;color:var(--text)}
+  .stepper input:focus{outline:2px solid var(--accent);border-radius:var(--radius)}
   [hidden]{display:none!important}
   .optin{display:inline-flex;align-items:center;gap:10px;margin:12px 0 2px;font-size:15px;cursor:pointer;color:var(--text)}
-  .optin input{width:20px;height:20px;accent-color:var(--ember);margin:0}
-  .callout.warn{background:rgba(252,209,22,.10);border-color:var(--yellow)}
+  .optin input{width:20px;height:20px;accent-color:var(--accent);margin:0}
   .total{margin:12px 0 4px;font-size:14px;color:var(--muted)}
-  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;
-    background:linear-gradient(135deg,var(--ember),var(--red));color:#fff}
-  .btn.ghost{background:var(--card2);border:1px solid var(--line);color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--btn-bg);border-radius:var(--radius);padding:10px 16px;
+    font:700 14.5px var(--font-ui);cursor:pointer;background:var(--btn-bg);color:var(--btn-ink)}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.ghost{background:transparent;border-color:var(--rule);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);filter:none}
   .btn:disabled{opacity:.5;cursor:not-allowed}
   .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+  /* Checklists: plain ruled rows. Steps are numbered (01, 02… in Charcoal). */
   ul.check{list-style:none;padding:0;margin:0}
-  ul.check li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;cursor:pointer;transition:background .15s}
-  ul.check li:hover{background:var(--card2)}
-  ul.check li .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:grid;place-items:center;margin-top:1px;transition:.15s}
+  ul.check li{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+  ul.check li:hover{background:var(--surface2)}
+  ul.check li .box{flex:none;width:22px;height:22px;border-radius:4px;border:1.5px solid var(--muted);display:grid;place-items:center;margin-top:2px;transition:.15s}
   ul.check li.done .box{background:var(--ok);border-color:var(--ok)}
-  ul.check li.done .box::after{content:"✓";color:#fff;font-weight:900;font-size:15px}
+  ul.check li.done .box::after{content:"✓";color:#fff;font-weight:900;font-size:14px}
   ul.check li.done .txt{color:var(--muted);text-decoration:line-through}
+  .txt{flex:1;min-width:0}
   .txt b{color:var(--text)}
-  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--yellow);margin-left:4px;text-decoration:none!important}
-  .progress{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  #stepList{counter-reset:st}
+  #stepList li{counter-increment:st}
+  #stepList li .txt::before{content:counter(st,var(--num-style));display:inline-block;min-width:1.6em;font:700 .95em var(--font-num);color:var(--accent)}
+  /* Ingredient rows: name (and note) on the left, amount on the right */
+  .ing{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .ing small{display:block;color:var(--muted);font-size:.85em}
+  .tag{display:inline-block;font:700 .92em var(--font-num);font-variant-numeric:tabular-nums;color:var(--amount);white-space:nowrap;text-decoration:none!important}
+  .txt > .tag{margin-left:6px;font-size:.82em;color:var(--muted);font-weight:600}
+  .progress{height:6px;background:var(--surface2);border-radius:999px;overflow:hidden}
   .progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow),var(--red));transition:width .4s}
-  .callout{background:linear-gradient(135deg,rgba(252,209,22,.08),rgba(206,17,38,.08));border:1px solid rgba(252,209,22,.3);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+  .callout{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:12px 14px;font-size:.92em;margin:14px 0}
+  .callout.warn{border-left-color:var(--warn)}
   .milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-  .ms{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-  .ms b{display:block;font-size:15px}
+  .ms{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;text-align:center}
+  .ms b{display:block;font:700 16px var(--font-num)}
   .ms small{color:var(--muted);font-size:12px}
   .ms.hit{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
-  .ms.best{border-color:var(--yellow)}
-  input[type=datetime-local],select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;color-scheme:dark}
-  .marinate-status{font-size:22px;font-weight:800;margin:14px 0 8px}
-  /* grill */
+  .ms.best{border-top:3px solid var(--accent)}
+  input[type=datetime-local],select{background:var(--surface);color:var(--text);border:1px solid var(--rule);border-radius:var(--radius);padding:9px 10px;font:15px var(--font-ui)}
+  .marinate-status{font:var(--h-weight) 22px var(--font-head);letter-spacing:var(--h-track);margin:16px 0 8px}
+
+  /* ---------- grilling demo ---------- */
   .grill{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
   @media(max-width:560px){.grill{grid-template-columns:1fr;justify-items:center;text-align:center}}
-  .grate{width:180px;height:180px;border-radius:18px;background:
-     repeating-linear-gradient(90deg,#1a1612 0 14px,#3d342b 14px 20px);border:2px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+  .grate{width:180px;height:180px;border-radius:var(--radius);background:
+     repeating-linear-gradient(90deg,#1a1612 0 14px,#3d342b 14px 20px);border:1px solid var(--rule);display:grid;place-items:center;position:relative;overflow:hidden}
   .grate.hot::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(255,122,47,.55),transparent 65%);animation:glow 1.6s infinite alternate}
   @keyframes glow{from{opacity:.55}to{opacity:1}}
   .grillviz{display:flex;align-items:center;gap:16px}
@@ -102,90 +179,96 @@
   .mface.seared{background:repeating-linear-gradient(90deg,#7a3f1f 0 12px,#3a1a0b 12px 16px)}
   /* End view: the same mic seen from one end, so the turn and the side on the grate are easy to read */
   .endview{display:flex;flex-direction:column;align-items:center;gap:6px}
-  .endview small{color:var(--muted);font-size:12px}
+  .endview small{color:var(--muted);font:600 11px var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
   .endsq{width:56px;height:56px;border-radius:8px;background:#c47a68;position:relative;overflow:hidden;transition:transform .7s cubic-bezier(.4,1.4,.5,1)}
   .endsq i{position:absolute;display:block}
   .endgrate{width:72px;height:5px;border-radius:3px;background:#5a4c3e}
   .micscene.bounce{animation:bounce .5s}
   @keyframes bounce{0%,100%{translate:0 0}40%{translate:0 -18px}70%{translate:0 -6px}}
+  .grillviz{transition:opacity .3s}
+  .grillviz.fade{opacity:0}
+  @media(prefers-reduced-motion:reduce){.prism,.endsq,.grillviz{transition:none}}
+  .instr{font:700 18px var(--font-head);letter-spacing:var(--h-track);min-height:26px;color:var(--accent)}
+
+  /* ---------- photos ---------- */
   /* Photos sit under their step. They keep their shape (no cropping) and are limited in height so a tall phone photo doesn't fill the screen. */
-  .photo{margin:14px 0 0;display:inline-block;width:100%;vertical-align:top} /* inline-block stops a ticked step's line-through reaching the caption */
+  .photo{margin:16px 0 0;display:inline-block;width:100%;vertical-align:top} /* inline-block stops a ticked step's line-through reaching the caption */
   /* Each photo's link has its own width (worked out from the photo's shape, so it's at most 520 px tall, 420 px side by side).
      With width:100% and height:auto, the width/height attributes hold the photo's space before it loads,
      so the page doesn't grow while you scroll and links like #video land in the right place. */
   .photo a{display:block;max-width:100%}
-  .photo img,.photo video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#000}
-  .photo figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
+  .photo img,.photo video{display:block;width:100%;height:auto;border-radius:var(--radius);background:#000}
+  .photo figcaption{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.45;font-style:var(--sub-style)}
   /* Two photos side by side. Not a grid: grid items can't be inline-block, and inline-block is what keeps the strike-through off the captions */
   .photos2 .photo{width:calc(50% - 6px);margin-right:12px}
   .photos2 .photo:last-child{margin-right:0}
   @media(max-width:560px){.photos2 .photo{width:100%;margin-right:0}}
-  .grillviz{transition:opacity .3s}
-  .grillviz.fade{opacity:0}
-  @media(prefers-reduced-motion:reduce){.prism,.endsq,.grillviz{transition:none}}
-  .instr{font-size:17px;font-weight:700;min-height:26px;color:var(--yellow)}
-  .flex{display:flex;gap:14px;flex-wrap:wrap}
-  .flex > *{flex:1 1 240px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40px}
-  footer a,section a{color:var(--yellow)}
-  /* width:max-content stops the box shrinking to half the screen on phones (it starts at left:50%) */
+
+  .flex{display:flex;gap:24px;flex-wrap:wrap}
+  .flex > *{flex:1 1 260px}
+  footer{text-align:center;color:var(--muted);font:13px var(--font-ui);padding:10px 20px 40px}
   /* Corner mic: a little easter egg. Tap it and it flies off on a random path, bounces off the edges, then glides home. */
   /* The mic is a cut-out of a real one from photo 5 (images/flying-mic.png, 240x104, shown 100 px wide so it stays sharp on phone screens) */
   .cornermic{position:fixed;right:14px;bottom:14px;z-index:40;width:100px;height:44px;padding:0;border:none;cursor:pointer;
-    background:url("images/flying-mic.png") center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));will-change:transform}
-  .cornermic:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+    background:url("images/flying-mic.png") center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));will-change:transform}
+  .cornermic:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .cornermic.home{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
-  .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--card2);border:1px solid var(--ember);color:var(--text);padding:12px 18px;border-radius:12px;transition:transform .3s;z-index:50;font-weight:600}
+  /* width:max-content stops the box shrinking to half the screen on phones (it starts at left:50%) */
+  .toast{width:max-content;max-width:calc(100vw - 32px);text-align:center;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);
+    background:var(--toast-bg);border:1px solid var(--accent);color:var(--toast-ink);padding:12px 18px;border-radius:var(--radius);transition:transform .3s;z-index:50;font:600 15px var(--font-ui)}
   .toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <div class="flag"></div>
 
-<header>
-  <div class="emoji">🔥</div>
-  <h1>The Best Mititei (Mici)<br><span>AI Ever Helped Me Make</span></h1>
-  <p>Romanian skinless grilled sausages made with beef, pork and lamb, seasoned with garlic, thyme and summer savory. Baking soda and a long cold rest give them their springy, juicy bite.</p>
-  <div class="credit">🤖 Gemini helped with the research, and the recipe came out of many test batches</div>
-  <p class="printlinks">📄 Printable recipe: <a href="print/mici-recipe-en.pdf" target="_blank" rel="noopener">English</a> · <a href="print/mici-recipe-ro.pdf" target="_blank" rel="noopener" hreflang="ro">Română</a></p>
+<div class="hero"><header>
+  <p class="kicker">Romanian recipe</p>
+  <h1>The Best Mititei (Mici) <span>AI Ever Helped Me Make</span></h1>
+  <p class="lede">Romanian skinless grilled sausages made with beef, pork and lamb, seasoned with garlic, thyme and summer savory. Baking soda and a long cold rest give them their springy, juicy bite.</p>
+  <p class="credit">🤖 Gemini helped with the research, and the recipe came out of many test batches</p>
+  <p class="printlinks">Printable recipe: <a href="print/mici-recipe-en.pdf" target="_blank" rel="noopener">English</a> · <a href="print/mici-recipe-ro.pdf" target="_blank" rel="noopener" hreflang="ro">Română</a></p>
   <div class="stats">
     <div class="stat"><b>~6 lb</b><small>mix (default)</small></div>
     <div class="stat"><b>30–45 min</b><small>mixing</small></div>
     <div class="stat"><b>12–24 h</b><small>marinate</small></div>
     <div class="stat"><b>8–12 min</b><small>grill</small></div>
   </div>
-</header>
+</header></div>
 
 <nav><div class="inner">
-  <a href="#scaler">⚖️ Scaler</a>
-  <a href="#steps">📝 Steps</a>
-  <a href="#marinate">⏰ Marinate</a>
-  <a href="#grill">🔥 Grilling</a>
-  <a href="#doneness">🌡️ Doneness</a>
-  <a href="#freezing">❄️ Freezing</a>
-  <a href="#shop">🛒 Shopping</a>
+  <div class="links">
+    <a href="#scaler">Scaler</a>
+    <a href="#steps">Steps</a>
+    <a href="#marinate">Marinate</a>
+    <a href="#grill">Grilling</a>
+    <a href="#doneness">Doneness</a>
+    <a href="#freezing">Freezing</a>
+    <a href="#shop">Shopping</a>
+  </div>
+  <button type="button" class="themebtn" id="themeBtn" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
 </div></nav>
 
 <main>
 
 <!-- SCALER -->
 <section id="scaler">
-  <h2>⚖️ Batch scaler</h2>
+  <h2>Batch scaler</h2>
   <p class="sub">Enter how much of each meat you're using. Every other amount recalculates. Tap an ingredient to check it off.</p>
 
   <div id="equalBox">
-    <label class="meat"><span>🐄 🐖 🐑 Ground beef, pork and lamb, 80/20 (lb of each)</span>
+    <label class="meat"><span>Ground beef, pork and lamb, 80/20 (lb of each)</span>
       <div class="stepper"><button type="button" data-step="each:-0.5" aria-label="Less of each meat">−</button><input id="each" type="number" min="0" step="0.25" value="2" inputmode="decimal"><button type="button" data-step="each:0.5" aria-label="More of each meat">+</button></div></label>
   </div>
   <label class="optin"><input type="checkbox" id="customMeat"> Different amounts of each meat</label>
   <div id="customBox" hidden>
-    <div class="callout warn">⚠️ <b>Unknown territory.</b> Every batch I've made used equal amounts of each meat. The seasoning here still scales with the total weight, but with more of one meat than another, the baking soda and liquids may need to change too. Feel free to experiment, but it's unknown territory, so no promises on how it turns out.</div>
+    <div class="callout warn"><b>Unknown territory.</b> Every batch I've made used equal amounts of each meat. The seasoning here still scales with the total weight, but with more of one meat than another, the baking soda and liquids may need to change too. Feel free to experiment, but it's unknown territory, so no promises on how it turns out.</div>
     <div class="grid3">
-      <label class="meat"><span>🐄 Ground beef 80/20 (lb)</span>
+      <label class="meat"><span>Ground beef 80/20 (lb)</span>
         <div class="stepper"><button type="button" data-step="beef:-0.5" aria-label="Less beef">−</button><input id="beef" type="number" min="0" step="0.25" value="2" inputmode="decimal"><button type="button" data-step="beef:0.5" aria-label="More beef">+</button></div></label>
-      <label class="meat"><span>🐖 Ground pork 80/20 (lb)</span>
+      <label class="meat"><span>Ground pork 80/20 (lb)</span>
         <div class="stepper"><button type="button" data-step="pork:-0.5" aria-label="Less pork">−</button><input id="pork" type="number" min="0" step="0.25" value="2" inputmode="decimal"><button type="button" data-step="pork:0.5" aria-label="More pork">+</button></div></label>
-      <label class="meat"><span>🐑 Ground lamb 80/20 (lb)</span>
+      <label class="meat"><span>Ground lamb 80/20 (lb)</span>
         <div class="stepper"><button type="button" data-step="lamb:-0.5" aria-label="Less lamb">−</button><input id="lamb" type="number" min="0" step="0.25" value="2" inputmode="decimal"><button type="button" data-step="lamb:0.5" aria-label="More lamb">+</button></div></label>
     </div>
   </div>
@@ -197,12 +280,12 @@
   <h3>Liquids</h3>
   <ul class="check" id="liquidList"></ul>
 
-  <div class="callout">🧄 <b>Optional fresh garlic:</b> <span id="garlicOpt"></span></div>
+  <div class="callout"><b>Optional fresh garlic:</b> <span id="garlicOpt"></span></div>
 </section>
 
 <!-- STEPS -->
 <section id="steps">
-  <h2>📝 Steps</h2>
+  <h2>Steps</h2>
   <p class="sub">Tap each step when you finish it. Your progress is saved on this device.</p>
   <div class="progress"><div id="stepBar"></div></div>
   <ul class="check" id="stepList" style="margin-top:10px"></ul>
@@ -211,7 +294,7 @@
 
 <!-- MARINATE -->
 <section id="marinate">
-  <h2>⏰ Marination tracker</h2>
+  <h2>Marination tracker</h2>
   <p class="sub">Set when the mix went into the fridge. It needs at least 12 hours, and the best results have come at 16–24 hours.</p>
   <div class="row">
     <input type="datetime-local" id="marStart">
@@ -225,13 +308,13 @@
     <div class="ms best" id="ms16"><b>16 h</b><small>Best window starts</small><br><small class="t"></small></div>
     <div class="ms best" id="ms24"><b>24 h</b><small>Form &amp; grill</small><br><small class="t"></small></div>
   </div>
-  <div class="callout">💡 The baking soda breaks down the proteins while the fat firms up and the flavors come together. Making the mix the night before you cook is ideal.</div>
+  <div class="callout">The baking soda breaks down the proteins while the fat firms up and the flavors come together. Making the mix the night before you cook is ideal.</div>
   <figure class="photo"><a style="width:min(100%,693px)" href="images/1-marinating.jpg" target="_blank" rel="noopener"><img src="images/1-marinating.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A bowl of the mixed mici meat, covered, in the fridge"></a><figcaption>The mici mix marinating after everything's mixed. It sits in the fridge for 12–24 hours.</figcaption></figure>
 </section>
 
 <!-- GRILL -->
 <section id="grill">
-  <h2>🔥 Grilling</h2>
+  <h2>Grilling</h2>
   <p class="sub">Get the grates hot so you get a sear, but keep the flames at medium to medium-low so the inside cooks through. A mic has 4 sides: give each one <b>about 2–3 minutes</b>, about 8–12 minutes in total.</p>
   <div class="grill">
     <div class="grillviz" id="grillviz" aria-hidden="true">
@@ -250,7 +333,7 @@
 
 <!-- DONENESS -->
 <section id="doneness">
-  <h2>🌡️ Doneness</h2>
+  <h2>Doneness</h2>
   <div class="flex">
     <div>
       <h3>The bounce test</h3>
@@ -276,14 +359,14 @@
     </div>
   </div>
   <h3>Serve</h3>
-  <p style="margin:0">Serve with fresh bread and mustard. 🍞 (Ketchup + mustard is also acceptable. Sue me.)</p>
+  <p style="margin:0">Serve with fresh bread and mustard. (Ketchup + mustard is also acceptable. Sue me.)</p>
   <figure class="photo" id="video"><video style="width:min(100%,293px)" controls playsinline preload="none" width="720" height="1280" poster="images/7-juicy-poster.jpg" aria-label="A cooked mic cut open with a fork, juice running onto the plate"><source src="images/7-juicy-off-the-grill.mp4" type="video/mp4"></video>
-    <figcaption>What they should look and sound like when they're done! 🔊</figcaption></figure>
+    <figcaption>What they should look and sound like when they're done! Sound on.</figcaption></figure>
 </section>
 
 <!-- FREEZING -->
 <section id="freezing">
-  <h2>❄️ Freezing</h2>
+  <h2>Freezing</h2>
   <ul style="margin:0;padding-left:20px">
     <li>Freeze <b>after forming</b>, once the 24-hour fridge marination is done.</li>
     <li><b>Thaw them out as much as you can before cooking.</b> Cooked straight from frozen, they lose some juiciness. The outside cooks much faster than the frozen inside, so they end up cooking longer and getting overdone.</li>
@@ -294,17 +377,17 @@
 
 <!-- SHOP -->
 <section id="shop">
-  <h2>🛒 Shopping list</h2>
+  <h2>Shopping list</h2>
   <p class="sub">I shop at Aldi because the prices are great, but you don't have to. Any equivalent ingredients will work.</p>
   <table>
     <tbody>
-      <tr><td>🐄 Beef</td><td><a href="https://www.aldi.us/store/aldi/products/17771077" target="_blank" rel="noopener">80% Lean / 20% Fat Ground Beef</a><br><small>Leftover beef after weighing out 2 lb? Make yourself a burger.</small></td></tr>
-      <tr><td>🐖 Pork</td><td><a href="https://www.aldi.us/store/aldi/products/21409438" target="_blank" rel="noopener">Never Any! 80/20 Ground Pork</a></td></tr>
-      <tr><td>🐑 Lamb</td><td><a href="https://www.aldi.us/store/aldi/products/21177848" target="_blank" rel="noopener">Never Any! Ground Lamb</a><br><small>Not labeled 80/20, but it is.</small></td></tr>
-      <tr><td>🦴 Bone broth</td><td><a href="https://www.aldi.us/store/aldi/products/18649759" target="_blank" rel="noopener">Simply Nature Organic Beef Bone Broth</a><br><small>The carton at my store looks a little different (5 fewer calories, 30 mg less sodium). Same brand, and the difference is negligible.</small></td></tr>
-      <tr><td>💧 Mineral water</td><td><a href="https://www.aldi.us/store/aldi/products/20951908" target="_blank" rel="noopener">Puraqua Sparkling, 6-pack</a> or <a href="https://www.aldi.us/store/aldi/products/61085108" target="_blank" rel="noopener">single</a><br><small>I buy the 6-pack because I like drinking them too.</small></td></tr>
-      <tr><td>🌿 Summer savory</td><td><a href="https://www.amazon.com/dp/B09QQHM3XZ" target="_blank" rel="noopener">Amazon</a></td></tr>
-      <tr><td>🧂 The rest</td><td>Salt, pepper, paprika, garlic powder and thyme from any supermarket, if they aren't already in your spice cabinet.</td></tr>
+      <tr><td>Beef</td><td><a href="https://www.aldi.us/store/aldi/products/17771077" target="_blank" rel="noopener">80% Lean / 20% Fat Ground Beef</a><br><small>Leftover beef after weighing out 2 lb? Make yourself a burger.</small></td></tr>
+      <tr><td>Pork</td><td><a href="https://www.aldi.us/store/aldi/products/21409438" target="_blank" rel="noopener">Never Any! 80/20 Ground Pork</a></td></tr>
+      <tr><td>Lamb</td><td><a href="https://www.aldi.us/store/aldi/products/21177848" target="_blank" rel="noopener">Never Any! Ground Lamb</a><br><small>Not labeled 80/20, but it is.</small></td></tr>
+      <tr><td>Bone broth</td><td><a href="https://www.aldi.us/store/aldi/products/18649759" target="_blank" rel="noopener">Simply Nature Organic Beef Bone Broth</a><br><small>The carton at my store looks a little different (5 fewer calories, 30 mg less sodium). Same brand, and the difference is negligible.</small></td></tr>
+      <tr><td>Mineral water</td><td><a href="https://www.aldi.us/store/aldi/products/20951908" target="_blank" rel="noopener">Puraqua Sparkling, 6-pack</a> or <a href="https://www.aldi.us/store/aldi/products/61085108" target="_blank" rel="noopener">single</a><br><small>I buy the 6-pack because I like drinking them too.</small></td></tr>
+      <tr><td>Summer savory</td><td><a href="https://www.amazon.com/dp/B09QQHM3XZ" target="_blank" rel="noopener">Amazon</a></td></tr>
+      <tr><td>The rest</td><td>Salt, pepper, paprika, garlic powder and thyme from any supermarket, if they aren't already in your spice cabinet.</td></tr>
     </tbody>
   </table>
 </section>
@@ -327,7 +410,8 @@
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
   // each = lb of each meat (the default, equal amounts); custom = "Different amounts of each meat" ticked,
   // then beef/pork/lamb are used instead. Equal amounts are the only blend that has been tested.
-  const state = Object.assign({ each:2, custom:false, beef:2, pork:2, lamb:2, checks:{}, marStart:null }, load());
+  // theme = 'light' or 'dark' once the button has been tapped; null follows the device setting
+  const state = Object.assign({ each:2, custom:false, beef:2, pork:2, lamb:2, checks:{}, marStart:null, theme:null }, load());
   function meats(){ return state.custom ? { beef:state.beef, pork:state.pork, lamb:state.lamb } : { beef:state.each, pork:state.each, lamb:state.each }; }
 
   const LB = 0.45359237;
@@ -372,11 +456,11 @@
 
     $('seasonList').innerHTML = season.map(s => {
       const amt = (isBase && s.range) ? `${s.range[0]}–${s.range[1]} g` : `${fmt(s.perKg*kg)} g`;
-      return checkItem('s_'+s.id, `<b>${s.name}</b> <span class="tag">${amt}</span>${s.note?`<br><small style="color:var(--muted)">${s.note}</small>`:''}`);
+      return checkItem('s_'+s.id, `<div class="ing"><span><b>${s.name}</b>${s.note?`<small>${s.note}</small>`:''}</span><span class="tag">${amt}</span></div>`);
     }).join('');
 
     $('liquidList').innerHTML = liquids.map(l =>
-      checkItem('l_'+l.id, `<b>${l.name}</b> <span class="tag">${Math.round(l.perKg*kg)} ${l.unit}</span><br><small style="color:var(--muted)">${l.note}</small>`)
+      checkItem('l_'+l.id, `<div class="ing"><span><b>${l.name}</b><small>${l.note}</small></span><span class="tag">${Math.round(l.perKg*kg)} ${l.unit}</span></div>`)
     ).join('');
 
     const cloves = Math.max(1, Math.round(4*kg/BASE_KG));
@@ -388,7 +472,7 @@
     ['<b>Chill everything.</b> Meat, broth, mineral water. Everything needs to be cold.'],
     ['<b>(Optional) Garlic broth.</b> Heat part of the broth, steep the crushed garlic, then <b>strain out the bits</b>. Chill it again before using.'],
     ['<b>Mix the dry seasonings</b> (salt, pepper, paprika, garlic powder, baking soda, thyme, summer savory) until uniform.'],
-    ['<b>Knead the meat alone</b> for about 5 min until it\'s one even blend. 🧤 A cotton liner under nitrile gloves helps with the cold.', '5 min'],
+    ['<b>Knead the meat alone</b> for about 5 min until it\'s one even blend. A cotton liner under nitrile gloves helps with the cold.', '5 min'],
     ['<b>Add the seasoning</b> and knead until there are <b>no visible concentrated spots of seasoning</b>.', '5–10 min'],
     ['<b>Add the broth and mineral water slowly</b>, about 100 ml at a time. Mix until the liquid absorbs and is evenly distributed, then add more.', '10–15 min'],
     ['<b>Keep mixing until</b> all the liquid is absorbed, the herbs are evenly distributed, and the mix is <b>sticky and paste-like</b>. It\'ll be a little warmer from the kneading, and that\'s fine. If it\'s too warm, your ingredients weren\'t chilled enough to begin with, and it may stick to your gloves.'],
@@ -396,7 +480,7 @@
     ['<b>Form</b> into sausages about 1.5" in diameter and 4–5" long.', '', `<div class="photos2"><figure class="photo"><a style="width:min(100%,614px)" href="images/2-formed.jpg" target="_blank" rel="noopener"><img src="images/2-formed.jpg" width="1600" height="1094" loading="lazy" decoding="async" alt="Formed mici lined up on parchment paper"></a><figcaption>Formed after marinating, ready to grill.</figcaption></figure><figure class="photo"><a style="width:min(100%,315px)" href="images/4-shape-test.jpg" target="_blank" rel="noopener"><img src="images/4-shape-test.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Three mici on the grill, from short and thick on the left to long and thin on the right"></a><figcaption><b>Shape test:</b> shorter and stubbier on the left, longer and thinner on the right. Long and thin is the way to go. If the mic is too thick, the inside can still be raw when the outside is cooked, and by the time the middle catches up, you potentially run the risk of overcooking and drying it out. This recipe is very juicy, so there\'s some play, but thinner is safer.</figcaption></figure></div>`],
     ['<b>Grill</b> 2–3 min per side on hot grates over medium to medium-low flames. See Grilling below.', '8–12 min'],
     ['<b>Check doneness</b> with the bounce test, or 155–160 °F inside.'],
-    ['<b>Serve</b> with fresh bread and mustard. 🍞']
+    ['<b>Serve</b> with fresh bread and mustard.']
   ];
   function renderSteps(){
     $('stepList').innerHTML = steps.map((s,i) => checkItem('st_'+i, `${s[0]}${s[1]?` <span class="tag">${s[1]}</span>`:''}${s[2]||''}`)).join('');
@@ -437,11 +521,11 @@
     $('marBar').style.width = Math.min(100, Math.max(0, hrs/24*100))+'%';
     const h = Math.floor(Math.max(0,hrs)), m = Math.floor((Math.max(0,hrs)-h)*60);
     let msg;
-    if (hrs < 0) msg = '⏳ Starts in the future';
-    else if (hrs < 12) msg = `🧊 ${h}h ${m}m in · minimum not reached yet`;
-    else if (hrs < 16) msg = `✅ ${h}h ${m}m · safe to grill, better soon`;
-    else if (hrs <= 24) msg = `🔥 ${h}h ${m}m · best window, fire up the grill!`;
-    else msg = `⚠️ ${h}h ${m}m · past 24 h, form and grill now`;
+    if (hrs < 0) msg = 'Starts in the future';
+    else if (hrs < 12) msg = `${h}h ${m}m in · minimum not reached yet`;
+    else if (hrs < 16) msg = `${h}h ${m}m · safe to grill, better soon`;
+    else if (hrs <= 24) msg = `${h}h ${m}m · best window, fire up the grill!`;
+    else msg = `${h}h ${m}m · past 24 h, form and grill now`;
     $('marStatus').textContent = msg;
     [12,16,24].forEach(x => { const el=$('ms'+x); el.classList.toggle('hit', hrs>=x);
       el.querySelector('.t').textContent = whenStr(new Date(s.getTime()+x*36e5)); });
@@ -469,7 +553,7 @@
 
   function renderGrill(){
     const r = rot[Math.min(side,3)], seared = searedFaces(), down = side < 4 ? onGrate(r) : -1;
-    $('grillInstr').textContent = side < 4 ? `${turns[side]} · 2–3 min` : '✅ All 4 sides seared';
+    $('grillInstr').textContent = side < 4 ? `${turns[side]} · 2–3 min` : 'All 4 sides seared';
     $('micPrism').style.transform = `rotateX(${r}deg)`;
     faces.forEach((f,i) => f.classList.toggle('seared', seared.has(i)));
     $('endSq').style.transform = `rotate(${r}deg)`;
@@ -548,6 +632,23 @@
       }
       requestAnimationFrame(frame);
     };
+  })();
+
+  // ---------- light (Cookbook) / dark (Charcoal) ----------
+  // The CSS follows the device setting until this button is tapped; then the choice is saved and set on <html data-theme>.
+  (function(){
+    const btn = $('themeBtn'), root = document.documentElement;
+    const deviceDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches:false };
+    const SUN  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+    const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+    const current = () => root.dataset.theme || (deviceDark.matches ? 'dark' : 'light');
+    function paint(){
+      const dark = current() === 'dark', label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      btn.innerHTML = dark ? SUN : MOON; btn.setAttribute('aria-label', label); btn.title = label;
+    }
+    btn.onclick = () => { state.theme = current() === 'dark' ? 'light' : 'dark'; root.dataset.theme = state.theme; save(); paint(); };
+    if (deviceDark.addEventListener) deviceDark.addEventListener('change', paint);
+    paint();
   })();
 
   renderScaler(); renderSteps(); renderMar(); renderGrill();
